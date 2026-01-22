@@ -2,13 +2,34 @@
 
 This document contains the raw comparison data for blog posts about Tool RAG efficiency.
 
+## Important: Data Collection Notes
+
+> **ACTION REQUIRED:** The preliminary data below uses different models, which makes comparison less valid since tokenization varies between models. Before publishing blog posts, collect new data using the **same model** for all three configurations.
+>
+> **Recommended test setup:**
+> - Model: `google/gemini-2.0-flash` or `deepseek/deepseek-chat` (pick one, use for all)
+> - Query: "What is the weather like in Islamabad, Pakistan today?"
+> - Three conversations:
+>   1. Normal tool calling (TOON off, RAG off)
+>   2. TOON only (TOON on, RAG off)
+>   3. TOON + RAG (TOON on, RAG on)
+> - Save as: `conversation-comparison-normal.json`, `conversation-comparison-toon.json`, `conversation-comparison-rag.json`
+
+---
+
 ## Test Query
 
 **Query:** "What is the weather like in Islamabad, Pakistan today?"
 
 This query was tested across three configurations to measure token usage differences.
 
-## Configuration 1: Normal Tool Calling (Baseline)
+---
+
+## Preliminary Data (Different Models - For Reference Only)
+
+The data below is from early testing with different models. Use for directional guidance only.
+
+### Configuration 1: Normal Tool Calling (Baseline)
 
 **Source:** `data/conversation-mcp-weather.json`
 
@@ -27,7 +48,7 @@ This query was tested across three configurations to measure token usage differe
 CallToolResult(content=[TextContent(type='text', text='{"location":"Islamabad, Pakistan","coordinates":[33.72148,73.04329],"timezone":"Asia/Karachi","time":"2026-01-10T04:30","temperature":5.6,"feels_like":3.3,"humidity":88,"weather_code":0,"weather_description":"Clear sky",...}', annotations=None, meta=None)], structured_content={...}, meta=None, data=Root(...), is_error=False)
 ```
 
-## Configuration 2: TOON Format Only
+### Configuration 2: TOON Format Only
 
 **Source:** `data/conversation-toon.json`
 
@@ -63,7 +84,7 @@ units:
   precipitation: mm
 ```
 
-## Configuration 3: TOON + Tool RAG
+### Configuration 3: TOON + Tool RAG
 
 **Source:** `data/conversation-tool-rag.json`
 
@@ -84,7 +105,7 @@ units:
 4. Model calls `weather__get_current_weather` with city="Islamabad", country="Pakistan"
 5. Returns weather result in TOON format
 
-## Comparison Summary
+### Preliminary Comparison Summary
 
 | Configuration | Prompt Tokens | vs Normal | vs TOON Only |
 |---------------|---------------|-----------|--------------|
@@ -113,9 +134,31 @@ units:
 3. **Semantic search** - Model describes what it needs, gets relevant tools
 4. **Scales with tool count** - Savings increase as more tools are available
 
+---
+
+## Uniform Comparison Data (Same Model - FOR BLOG POSTS)
+
+> **TODO:** Collect this data before writing blog posts.
+
+### Test Configuration
+
+- **Model:** _TBD (use same for all three)_
+- **Query:** "What is the weather like in Islamabad, Pakistan today?"
+- **Date collected:** _TBD_
+
+### Results
+
+| Configuration | Source File | Prompt Tokens | Completion Tokens | Total Tokens | vs Normal |
+|---------------|-------------|---------------|-------------------|--------------|-----------|
+| Normal (baseline) | `conversation-comparison-normal.json` | _TBD_ | _TBD_ | _TBD_ | - |
+| TOON only | `conversation-comparison-toon.json` | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+| TOON + RAG | `conversation-comparison-rag.json` | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+
+---
+
 ## Caveats
 
-- Different models tokenize differently, so exact percentages may vary
+- The preliminary data uses different models - **do not use for blog posts**
 - The number of tools loaded affects the baseline significantly
 - RAG adds one extra tool call (search_tools) but net savings are substantial
 - Auto-continue eliminates the need for user intervention between discovery and execution

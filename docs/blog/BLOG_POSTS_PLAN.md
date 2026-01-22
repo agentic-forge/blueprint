@@ -2,6 +2,18 @@
 
 This document outlines the planned blog posts about Tool RAG for the Agentic Forge website.
 
+## Pre-Publication Checklist
+
+> **IMPORTANT:** Before writing the blog posts, collect uniform comparison data.
+>
+> - [ ] Choose a single model for all tests (e.g., `google/gemini-2.0-flash`)
+> - [ ] Create 3 conversations with the same query: "What is the weather like in Islamabad, Pakistan today?"
+>   - [ ] `conversation-comparison-normal.json` - TOON off, RAG off
+>   - [ ] `conversation-comparison-toon.json` - TOON on, RAG off
+>   - [ ] `conversation-comparison-rag.json` - TOON on, RAG on
+> - [ ] Update `tool-rag-comparison-data.md` with the uniform data
+> - [ ] Update token numbers in Blog Post 2 outline below
+
 ---
 
 ## Blog Post 1: Introducing Tool RAG - Dynamic Tool Discovery for AI Agents
@@ -93,7 +105,9 @@ Introduce the concept of Tool RAG and explain why it matters for building effici
 
 ---
 
-## Blog Post 2: TOON + Tool RAG: 58% Token Reduction in Practice
+## Blog Post 2: TOON + Tool RAG: Measuring Token Savings in Practice
+
+> **Note:** Update title with actual percentage once uniform data is collected (preliminary showed ~58%)
 
 ### Purpose
 Show real-world performance data comparing different optimization strategies.
@@ -120,11 +134,13 @@ Show real-world performance data comparing different optimization strategies.
 
 #### 3. Results
 
+> **Note:** Replace with uniform data before publishing. Numbers below are from preliminary tests with different models.
+
 | Configuration | Prompt Tokens | Reduction |
 |---------------|---------------|-----------|
-| Normal | 7,180 | baseline |
-| TOON Only | 5,786 | -19% |
-| TOON + RAG | 3,045 | -58% |
+| Normal | _TBD_ | baseline |
+| TOON Only | _TBD_ | _TBD_ |
+| TOON + RAG | _TBD_ | _TBD_ |
 
 #### 4. Breaking Down the Savings
 
@@ -168,7 +184,7 @@ Show real-world performance data comparing different optimization strategies.
    - Where tokens go: system prompt vs tools vs messages vs response
 
 ### Data Tables to Include
-- Full comparison table from `tool-rag-comparison-data.md`
+- Full comparison table from `tool-rag-comparison-data.md` (use the **Uniform Comparison Data** section, not preliminary data)
 - Cost projections (e.g., "At $3/1M tokens, this saves $X per 1000 queries")
 
 ### Call to Action
